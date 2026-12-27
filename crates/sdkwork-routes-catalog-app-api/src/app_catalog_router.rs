@@ -80,7 +80,7 @@ async fn app_list_categories(
     };
     let query = match CategoryListQuery::new(
         &subject.tenant_id,
-        subject.organization_id.as_deref(),
+        &subject.organization_id,
         params.parent_id.as_deref(),
         Some("active"),
         None,
@@ -114,6 +114,7 @@ async fn app_retrieve_category(
     };
     let query = match CategoryRetrieveQuery::new(
         &subject.tenant_id,
+        &subject.organization_id,
         &category_id,
         params.locale.as_deref(),
     ) {
@@ -138,7 +139,7 @@ async fn app_list_attributes(
     };
     let query = match AttributeListQuery::new(
         &subject.tenant_id,
-        subject.organization_id.as_deref(),
+        &subject.organization_id,
         Some("active"),
         None,
         params.page,
@@ -183,7 +184,7 @@ async fn app_list_products(
         params
             .shop_id
             .as_deref()
-            .or(subject.organization_id.as_deref()),
+            .unwrap_or(&subject.organization_id),
         params.q.as_deref(),
         params.category_id.as_deref(),
         params.brand_id.as_deref(),
@@ -261,7 +262,7 @@ async fn app_list_product_skus(
     };
     let query = match ProductSkuListQuery::new(
         &subject.tenant_id,
-        subject.organization_id.as_deref(),
+        &subject.organization_id,
         Some(&product_id),
         None,
         Some("active"),
@@ -295,6 +296,7 @@ async fn app_retrieve_product(
     };
     let query = match ProductSpuRetrieveQuery::new(
         &subject.tenant_id,
+        &subject.organization_id,
         &product_id,
         params.locale.as_deref(),
     ) {
@@ -305,7 +307,7 @@ async fn app_retrieve_product(
         Ok(Some(data)) => {
             let sku_query = match ProductSkuListQuery::new(
                 &subject.tenant_id,
-                subject.organization_id.as_deref(),
+                &subject.organization_id,
                 Some(product_id.as_str()),
                 None,
                 Some("active"),
@@ -320,7 +322,7 @@ async fn app_retrieve_product(
                 Ok(skus) => {
                     let images = match MediaListQuery::new(
                         &subject.tenant_id,
-                        subject.organization_id.as_deref(),
+                        &subject.organization_id,
                         Some("spu"),
                         Some(product_id.as_str()),
                         None,
@@ -342,7 +344,9 @@ async fn app_retrieve_product(
                     };
                     success_resource(map_product_detail(data, skus.items, images))
                 }
-                Err(error) => catalog_error_response("product sku read model is unavailable", error),
+                Err(error) => {
+                    catalog_error_response("product sku read model is unavailable", error)
+                }
             }
         }
         Ok(None) => not_found_response("product was not found"),
@@ -362,6 +366,7 @@ async fn app_retrieve_sku(
     };
     let query = match ProductSkuRetrieveQuery::new(
         &subject.tenant_id,
+        &subject.organization_id,
         &sku_id,
         params.locale.as_deref(),
     ) {
