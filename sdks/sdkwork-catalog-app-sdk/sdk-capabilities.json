@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "kind": "sdkwork.sdk.capabilities",
+  "templateVersion": "1",
+  "sourceFingerprint": "sha256:76fed5dce08d635ce8faaede12ff8abe8d9275d062d54dfc8e43fad69115a692",
+  "generatedBy": "sdkwork-specs/tools/sync-sdk-docs.mjs",
+  "sdkFamily": "sdkwork-catalog-app-sdk",
+  "sdkName": "sdkwork-catalog-app-sdk",
+  "title": "SDKWork Catalog App API",
+  "sdkOwner": "sdkwork-catalog",
+  "apiAuthority": "sdkwork-catalog-app-api",
+  "apiPrefix": "/app/v3/api",
+  "surface": "app-api",
+  "protocol": "http-openapi",
+  "authModes": [
+    "dual-token-or-anonymous"
+  ],
+  "primaryClient": "SdkworkAppClient",
+  "packageName": "@sdkwork/catalog-app-sdk",
+  "languages": [
+    {
+      "language": "typescript",
+      "packageName": "@sdkwork/catalog-app-sdk",
+      "transportPackageName": "sdkwork-catalog-app-sdk-generated-typescript",
+      "workspace": "sdkwork-catalog-app-sdk-typescript",
+      "generatedOutput": "sdkwork-catalog-app-sdk-typescript/generated/server-openapi",
+      "generatedReadme": "sdkwork-catalog-app-sdk-typescript/generated/server-openapi/README.md",
+      "install": "npm install @sdkwork/catalog-app-sdk",
+      "status": "materialized",
+      "version": "0.1.0"
+    }
+  ],
+  "resources": [
+    {
+      "name": "catalog.attributes",
+      "tag": "catalog",
+      "operations": [
+        {
+          "operationId": "attributes.list",
+          "callPath": "catalog.attributes.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/attributes",
+          "auth": "dual-token-or-anonymous",
+          "summary": "List active catalog attributes."
+        }
+      ]
+    },
+    {
+      "name": "catalog.categories",
+      "tag": "catalog",
+      "operations": [
+        {
+          "operationId": "categories.list",
+          "callPath": "catalog.categories.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/categories",
+          "auth": "dual-token-or-anonymous",
+          "summary": "List active catalog categories."
+        },
+        {
+          "operationId": "categories.retrieve",
+          "callPath": "catalog.categories.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/categories/{categoryId}",
+          "auth": "dual-token-or-anonymous",
+          "summary": "Retrieve an active catalog category."
+        }
+      ]
+    },
+    {
+      "name": "catalog.products",
+      "tag": "catalog",
+      "operations": [
+        {
+          "operationId": "products.list",
+          "callPath": "catalog.products.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/products",
+          "auth": "dual-token-or-anonymous",
+          "summary": "List active catalog products."
+        },
+        {
+          "operationId": "products.retrieve",
+          "callPath": "catalog.products.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/products/{productId}",
+          "auth": "dual-token-or-anonymous",
+          "summary": "Retrieve an active catalog product."
+        }
+      ]
+    },
+    {
+      "name": "catalog.products.skus",
+      "tag": "catalog",
+      "operations": [
+        {
+          "operationId": "products.skus.list",
+          "callPath": "catalog.products.skus.list",
+          "action": "list",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/products/{productId}/skus",
+          "auth": "dual-token-or-anonymous",
+          "summary": "List active SKUs for a catalog product."
+        }
+      ]
+    },
+    {
+      "name": "catalog.skus",
+      "tag": "catalog",
+      "operations": [
+        {
+          "operationId": "skus.retrieve",
+          "callPath": "catalog.skus.retrieve",
+          "action": "retrieve",
+          "httpMethod": "GET",
+          "path": "/app/v3/api/catalog/skus/{skuId}",
+          "auth": "dual-token-or-anonymous",
+          "summary": "Retrieve an active catalog SKU."
+        }
+      ]
+    }
+  ],
+  "dependencies": [],
+  "docs": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "capabilities": "sdk-capabilities.json",
+    "skill": "skills/catalog-app-sdk-integration/SKILL.md",
+    "repoIndex": "sdks/README.md",
+    "generatedReadmes": [
+      "sdkwork-catalog-app-sdk-typescript/generated/server-openapi/README.md"
+    ]
+  },
+  "regenerate": {
+    "generate": "node sdks/sdkwork-catalog-app-sdk/bin/generate-sdk.mjs",
+    "syncDocs": "node ../sdkwork-specs/tools/sync-sdk-docs.mjs --repo .",
+    "checkDocs": "node ../sdkwork-specs/tools/check-sdk-docs-standard.mjs --repo .",
+    "verify": [
+      "node ../sdkwork-specs/tools/check-sdk-standard.mjs --workspace ..",
+      "node ../sdkwork-specs/tools/check-component-port-bindings.mjs --root ."
+    ]
+  },
+  "constraints": [
+    "no-raw-http-for-missing-methods",
+    "no-generated-output-edits",
+    "no-local-dto-forks",
+    "no-manual-auth-headers",
+    "no-tenant-selector-parameters",
+    "no-client-generated-trace-id",
+    "no-dependency-api-regeneration",
+    "no-backend-sdk-outside-backend-admin",
+    "no-hardcoded-credentials"
+  ]
+}
